@@ -19,18 +19,13 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 console.log("Environment PORT:", process.env.PORT);
-app.get('/', (req, res) => {
-    res.send('api is working');
-});
+
 
 app.use(express.json());
 app.use(helmet());
 app.use(compression());
 app.use(cors({
-  origin: [
-    "http://localhost:5173",           // local frontend
-    "https://cantonstore.vercel.app"   // deployed frontend
-  ],
+  origin: "*",
   credentials: true
 }));
 dbconnect();
